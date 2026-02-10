@@ -1,23 +1,175 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+const { title = "Memory Lane" } = Astro.props;
+---
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">Memory Lane</a>
+
+      <button class="themeBtn" id="themeBtn" type="button" aria-label="Toggle theme">
+        <span class="dot"></span>
+        <span class="label">Dark</span>
+      </button>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <script is:inline>
+      const root = document.documentElement;
+      const btn = document.getElementById("themeBtn");
+      const label = btn?.querySelector(".label");
+
+      const saved = localStorage.getItem("theme");
+      if (saved) root.setAttribute("data-theme", saved);
+
+      function syncLabel() {
+        const t = root.getAttribute("data-theme") || "dark";
+        if (label) label.textContent = t === "dark" ? "Dark" : "Light";
+      }
+      syncLabel();
+
+      btn?.addEventListener("click", () => {
+        const current = root.getAttribute("data-theme") || "dark";
+        const next = current === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+        syncLabel();
+      });
+    </script>
+
+    <style>
+      :root{
+        --bg:#070a0f;
+        --text:#e6f1ff;
+        --muted:rgba(230,241,255,.7);
+        --panel:rgba(255,255,255,.04);
+        --panel2:rgba(255,255,255,.06);
+        --accent:#00ffa3;   /* GREEN */
+        --accent2:#2563eb;  /* BLUE */
+        --shadow:0 0 0 1px rgba(0,255,163,.2), 0 18px 45px rgba(0,0,0,.65);
+      }
+
+      html[data-theme="light"]{
+        --bg:#f7f7fb;
+        --text:#0b1020;
+        --muted:rgba(11,16,32,.75);
+        --panel:rgba(0,0,0,.04);
+        --panel2:rgba(0,0,0,.06);
+        --accent:#16a34a;
+        --accent2:#2563eb;
+        --shadow:0 0 0 1px rgba(0,0,0,.1), 0 16px 36px rgba(0,0,0,.15);
+      }
+
+      *{ box-sizing:border-box; }
+
+      html,body{
+        margin:0;
+        padding:0;
+        background:
+          radial-gradient(900px 500px at 20% 10%, rgba(0,255,163,.18), transparent 55%),
+          radial-gradient(700px 450px at 85% 18%, rgba(37,99,235,.18), transparent 60%),
+          var(--bg);
+        color:var(--text);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      }
+
+      main{
+        max-width: 900px;
+        margin: 32px auto 80px;
+        padding: 0 20px;
+      }
+
+      .topbar{
+        position: sticky;
+        top: 0;
+        display:flex;
+        justify-content:space-between;
+        padding: 14px 18px;
+        background: rgba(0,0,0,.45);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,.1);
+      }
+
+      .brand{
+        color: var(--accent);
+        font-weight: 700;
+        text-decoration:none;
+        letter-spacing:-0.02em;
+      }
+
+      .themeBtn{
+        display:flex;
+        align-items:center;
+        gap:10px;
+        padding:6px 12px;
+        border-radius:999px;
+        background: linear-gradient(180deg, var(--panel), var(--panel2));
+        border:1px solid rgba(255,255,255,.12);
+        color:var(--text);
+        cursor:pointer;
+        box-shadow: var(--shadow);
+      }
+
+      .dot{
+        width:10px;
+        height:10px;
+        border-radius:50%;
+        background: var(--accent);
+        box-shadow:0 0 10px rgba(0,255,163,.7);
+      }
+
+      /* FORCE ALL LINKS GREEN */
+      a,
+      a:visited,
+      h1 a,
+      h2 a,
+      h3 a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      a:hover {
+        color: var(--accent2);
+        text-decoration: underline;
+        text-shadow:0 0 10px rgba(0,255,163,.35);
+      }
+
+      ul{
+        list-style:none;
+        padding:0;
+        margin-top:24px;
+        display:grid;
+        gap:16px;
+      }
+
+      li{
+        background: linear-gradient(180deg, var(--panel), var(--panel2));
+        border-left:3px solid var(--accent);
+        padding:18px;
+        border-radius:16px;
+        box-shadow: var(--shadow);
+      }
+
+      h1{
+        text-align:center;
+        margin-bottom:8px;
+      }
+
+      p{
+        color:var(--muted);
+        line-height:1.6;
+      }
+    </style>
+  </body>
+</html>

@@ -1,11 +1,30 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import { getCollection } from "astro:content";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const posts = await getCollection("posts");
+posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Memory Lane">
+  <section class="hero">
+    <h1>Memory Lane</h1>
+    <p class="tagline">Notes from my web development journey.</p>
+  </section>
+
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li class="post-card">
+        <div class="meta">{post.data.pubDate.toDateString()}</div>
+
+        <h2 class="post-title">
+          <a href={`/posts/${post.slug}/`}>{post.data.title}</a>
+        </h2>
+
+        <p class="desc">{post.data.description}</p>
+
+        <a class="read" href={`/posts/${post.slug}/`}>Read →</a>
+      </li>
+    ))}
+  </ul>
 </Layout>
