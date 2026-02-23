@@ -1,0 +1,36 @@
+pubDate: 2026-02-23T00:00:00.00<img src="/images/react-native-expo.png" alt="React Native Expo in iOS Simulator" style="max-width: 700px; width: 100%; height: auto; border-radius: 12px;" />
+---
+title: "Getting Started with React Native (What Finally Clicked)"
+pubDate: 2026-02-23
+description: "A short reflection on setting up React Native with Expo and what I learned along the way."
+---
+
+![React Native Expo](/images/react-native-expo.png)
+
+## Getting Started with React Native
+
+This week I started learning React Native with Expo, and the biggest mental shift for me was remembering that this is not the web.
+
+There is no `<div>`. No traditional CSS files the way I’m used to them. Instead, you work with components like `View` and `Text`, and styles live in JavaScript using `StyleSheet.create()`.
+
+Also, no “px.” Everything is just numbers. That alone forced me to slow down and think differently about spacing and layout.
+
+## The Setup Process
+
+The hardest part was environment setup. Once it was installed correctly, everything started to feel familiar again.
+
+Here’s the setup flow that worked for me:
+
+- Install Xcode
+- Install an iOS Simulator runtime (this part matters)
+- Run `npx expo start`
+- Open the simulator and connect through Expo
+
+Once I saw my changes update live in the simulator, it clicked. Same React mindset, just a different surface.
+
+## Takeaway
+
+Overall takeaway: the hardest part was environment setup. After that, it’s just building.
+
+Next up for me is getting more comfortable with navigation and making API calls from a mobile client, especially when connecting a React Native front end to a REST API.
+
